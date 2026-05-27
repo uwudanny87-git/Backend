@@ -1,0 +1,155 @@
+//crear ruta traer usuarios de supabase
+    app.get("/usuarios1", async(req,res)=>{
+        const{data} = await supabase
+        .from("usuarios1").select("*");
+        res.json(data)
+    });
+//crear la ruta para agregar usuarios a supabase
+    app.post("/crear",async(req,res)=>
+//capturamos la respuesta de supabase agregando {error}
+        {const{error} = await supabase.from("usuarios1").insert([req.body]);
+//si no hay un error. lo imporatnte en la terminal para saber que pasa
+        if (error){console.log("❌ ERROR DE SUPABASE:", error);
+            return res.status(400).json({mensaje: "Error en subapase", detalle:error})
+        };
+//si no hay error, responde con exito
+        res.status(201).json({
+            mensaje: "Usuario creado correctamente",
+            usuario: req.body
+        });
+    });
+//ruta para traer pedidos
+    app.get("/pedidos", async (req, res) => {
+
+    const { data, error } = await supabase
+        .from("pedidos")
+        .select("*");
+
+    if (error) {
+        console.log("❌ ERROR AL TRAER PEDIDOS:", error);
+
+        return res.status(400).json({
+            mensaje: "Error al traer pedidos",
+            detalle: error
+        });
+    }
+
+    res.json(data);
+});
+//ruta para insertar pedidos
+    app.post("/crearPedido", async (req, res) => {
+
+    const { error } = await supabase
+        .from("pedidos")
+        .insert([req.body]);
+
+    if (error) {
+
+        console.log("❌ ERROR DE SUPABASE:", error);
+
+        return res.status(400).json({
+            mensaje: "Error al crear pedido",
+            detalle: error
+        });
+    }
+
+    res.status(201).json({
+        mensaje: "Pedido creado correctamente",
+        pedido: req.body
+    });
+});
+//actualizar usuario
+app.put("/actualizar/:id", async(req,res)=>{
+    const{id}=req.params;
+    const{error}=await supabase.from("usuarios1").update(req.body).eq("id",id);
+    if(error){
+        console.log("❌ ERROR DE SUPABASE:", error);
+        return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+    }
+    res.json({
+        mensaje: "Usuario actualizado correctamente",
+        usuario:req.body
+    });
+});
+//ruta eliminar
+    app.delete("/delete/:id", async(req,res)=>{
+        const{id}=req.params;
+        const{error}=await supabase.from("usuarios1").delete().eq("id",id);
+        if (error){
+            return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+        }
+        res.json({
+            mensaje: "Usuario eliminado correctamente",
+            id: id
+        });
+    });
+//actualizar pedidos
+app.put("/actualizarPedidos/:id", async(req,res)=>{
+    const{id}=req.params;
+    const{error}=await supabase.from("pedidos").update(req.body).eq("id",id);
+    if(error){
+        console.log("❌ ERROR DE SUPABASE:", error);
+        return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+    }
+    res.json({
+        mensaje: "Pedido actualizado correctamente",
+        usuario:req.body
+    });
+});
+//ruta eliminar pedidos
+    app.delete("/deletePedidos/:id", async(req,res)=>{
+        const{id}=req.params;
+        const{error}=await supabase.from("pedidos").delete().eq("id",id);
+        if (error){
+            return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+        }
+        res.json({
+            mensaje: "Pedido eliminado correctamente",
+            id: id
+        });
+    });
+//crear ruta traer factura de subase
+        app.get("/facturas", async(req,res)=>{
+        const{data} = await supabase
+        .from("facturas").select("*");
+        res.json(data)
+    });
+//crear ruta para agregar facturas a supabase
+    app.post("/crearFacturas",async(req,res)=>
+//capturamos la respuesta de supabase agregando {error}
+        {const{error} = await supabase.from("facturas").insert([req.body]);
+//si no hay un error. lo imporatnte en la terminal para saber que pasa
+        if (error){console.log("❌ ERROR DE SUPABASE:", error);
+            return res.status(400).json({mensaje: "Error en subapase", detalle:error})
+        };
+//si no hay error, responde con exito
+        res.status(201).json({
+            mensaje: "Factura creada correctamente",
+            usuario: req.body
+        });
+    });
+    //actualizar usuario
+    app.put("/actualizarFacturas/:id", async(req,res)=>{
+        const{id}=req.params;
+        const{error}=await supabase.from("facturas").update(req.body).eq("id_factura",id);
+        if(error){
+        console.log("❌ ERROR DE SUPABASE:", error);
+        return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+    }
+    res.json({
+        mensaje: "Factura actualizada correctamente",
+        usuario:req.body
+    });
+});
+//ruta eliminar
+    app.delete("/deleteFacturas/:id", async(req,res)=>{
+        const{id}=req.params;
+        const{error}=await supabase.from("facturas").delete().eq("id_factura",id);
+        if (error){
+            return res.status(400).json({mensaje: "Error en supabase", detalle:error});
+        }
+        res.json({
+            mensaje: "Facturas eliminado correctamente",
+            id: id
+        });
+    });
